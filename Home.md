@@ -1,5 +1,5 @@
 Welcome to the ROS Workshop wiki!
 
-- [[Software installation][Software installation]]
-- [[FAQ][Frequently Asked Questions]]
+- [Software installation](https://github.com/RobinAmsters/ROS_workshop/wiki/Software-installation)
+- [Frequently asked questions](https://github.com/RobinAmsters/ROS_workshop/wiki/FAQ)
 
