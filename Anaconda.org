@@ -1,5 +1,0 @@
-* Anaconda
-** Getting Anaconda
-** Installing Anaconda
-* Installing ROS python packages
-** Catkin_Pkg

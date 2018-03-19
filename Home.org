@@ -1,5 +1,0 @@
-Welcome to the ROS Workshop wiki!
-
-- [[ROS][Installing ROS Kinectic]]
-- [[Anaconda][Installing Anaconda and required python packages]]
-- [[FAQ][Frequently Asked Questions]]
