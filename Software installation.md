@@ -39,7 +39,7 @@ To install ROS, you have two main options:
 
 ## Installing jupyter
 
-The tutorials are written in interactive documents called 'jupyter notebooks'. Jupyter can be installed on its own, but its highly recommended to install jupyter along with a number of commonly used python packages via a distribution such as [Anaconda](https://www.anaconda.com/), this will take care of a lot of dependencies later on. Because ROS is mostly built on python 2.7 rather than 3.6, make sure you install the older version. You can download Anaconda [here](https://www.anaconda.com/download).
+The tutorials are written in interactive documents called 'jupyter notebooks'. Jupyter can be installed on its own, but its highly recommended to install jupyter along with a number of commonly used python packages via a distribution such as [Anaconda](https://www.anaconda.com/), this will take care of a lot of dependencies later on. Because ROS is mostly built on python 2.7 rather than 3.6, make sure you install the older version. You can download Anaconda [here](https://www.anaconda.com/download). After downloading the installer, following the instructions on [this page](https://docs.anaconda.com/anaconda/install/linux). 
 
 ## Additional dependencies
 
@@ -50,3 +50,60 @@ Anaconda contains most of the python packages that you might need. For ROS, howe
 `pip install catkin_pkg`
 
 `pip install defusedxml`
+
+`pip install netifaces`
+
+### Turtlebot dependencies 
+
+Some additional packages are required for interaction with the Turtlebot. If you don't plan to use a Turtlebot, then the following steps are not required.
+
+```bash
+sudo apt-get install ros-kinetic-joy ros-kinetic-teleop-twist-joy ros-kinetic-teleop-twist-keyboard ros-kinetic-laser-proc ros-kinetic-rgbd-launch ros-kinetic-depthimage-to-laserscan ros-kinetic-rosserial-arduino ros-kinetic-rosserial-python ros-kinetic-rosserial-server ros-kinetic-rosserial-client ros-kinetic-rosserial-msgs ros-kinetic-amcl ros-kinetic-map-server ros-kinetic-move-base ros-kinetic-urdf ros-kinetic-xacro ros-kinetic-compressed-image-transport ros-kinetic-rqt-image-view ros-kinetic-gmapping ros-kinetic-navigation ros-kinetic-interactive-markers 
+```
+
+
+
+The final class of packages has to be installed in a workspace. Make sure you have a catkin workspace (see Tutorial 1 on how to make one) and clone the Turtlebot 3 repositories:
+
+```bash
+cd ~/catkin_ws/src/
+git clone https://github.com/ROBOTIS-GIT/turtlebot3_msgs.git
+git clone https://github.com/ROBOTIS-GIT/turtlebot3_simulations.git
+git clone https://github.com/ROBOTIS-GIT/turtlebot3.git
+cd ~/catkin_ws && catkin_make
+```
+
+### Turtlebot network setup
+
+The Turtlebots from group T are set up to show as wireless access point. Establishing a connection is as simple as selecting the robot from the list of wireless connections, and typing the password ('groupRBP'). Before starting a roscore, make sure that the bashrc file of both your PC and the Turtlebot are setup correctly. This file contains a number of instructions that get executed every time a new terminal is opened. Therefore we can define the IP addresses required to establish a ROS master-slave configuration here. You can set everything up with the following instructions:
+
+1. Flip the switch at the back of the Turtlebot to turn it on.
+
+    1. On the remote PC (master) connect to the Turtlebot 3 wifi  by selecting it from the list of wireless connections in the top right corner of your screen (password = groupRBP) . It can take a few minutes for the robot to show in the available wireless connections.  ![](images/TB_wifi.png)
+
+2. Next, find out your own IP address with `ifconfig` and write it down for later. You should get an output similar to the picture below: ![](http://emanual.robotis.com/assets/images/platform/turtlebot3/software/network_configuration2.png) 
+
+3. Establish an SSH (secure shell) connection:
+    1. Open a terminal and type: ssh rosberrypi@192.168.42.1
+    2. When prompted for a password, type: *groupRBP*. Unlike most applications, you will not see any symbols while typing the password. However, the keys are still being registered. So type the password and hit enter.
+    3. If you are asked to add rosberrypi to the list of known hosts, type 'yes' and press enter
+    4. If everything went as expected, the user in the terminal should have changed. All your commands should now be preceded by *'rosberrypi@rosberrypi'*. Any command you now type in this terminal is executed on the raspberry pi.
+
+4. Edit the .bashrc file of both your PC and the Turtlebot with the command ```sudo nano ~/.bashrc``` according to the configurations below. The passwords of the ROS workshop PC's and raspberry pi's are ROS and groupRBP, respectively (pay attention to the capital letters). ![network configuration]
+
+  1. If you do not need a connection to the Turtlebot then the following configuration applies. Make sure you reset your .bashrc when you are no longer connected to a Turtlebot, otherwhise a `roscore` will no longer start! 
+
+     ```bash
+      ROS_MASTER_URI=http://localhost:11311
+      ROS_HOSTNAME=localhost 
+     ```
+
+  2. If you do require communication with the Turtlebot, then use the following configuration: 
+
+![](http://emanual.robotis.com/assets/images/platform/turtlebot3/software/network_configuration.png)
+
+5. Finally, make sure to source the .bashrc file after making any changes:
+
+```bash
+source ~/.bashrc
+```
