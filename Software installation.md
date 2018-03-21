@@ -35,7 +35,7 @@ To install ROS, you have two main options:
       $ wget https://raw.githubusercontent.com/ROBOTIS-GIT/robotis_tools/master/install_ros_kinetic.sh && chmod 755 ./install_ros_kinetic.sh && bash ./install_ros_kinetic.sh
       ```
 
-**NOTE: ** the word 'sudo' sometimes comes in front of other commands. This signifies that the command is to be run as 'superuser' (sometimes also referred to as 'root privileges'). This is somewhat comparable to administrator privileges on windows. However, prefacing a command with 'sudo' will allow you to do virtually everything, such as deleting all system files, thus rendering your operating system useless. So don't put just use it for everything!
+**NOTE: ** the word 'sudo' sometimes comes in front of other commands. This signifies that the command is to be run as 'superuser' (sometimes also referred to as 'root privileges'). This is somewhat comparable to administrator privileges on windows. However, prefacing a command with 'sudo' will allow you to do virtually everything, such as deleting all system files, thus rendering your operating system useless. So don't  just use it for everything!
 
 ## Installing jupyter
 
