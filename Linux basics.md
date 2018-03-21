@@ -1,9 +1,3 @@
-
-
-**Table of contents**
-
-[TOC]
-
 # Concepts
 ## root privileges
 The word 'sudo' sometimes comes in front of other commands. This signifies that the command is to be run as 'superuser'. This is sometimes also referred to as '*root privileges*', which is somewhat comparable to administrator privileges on windows. However, prefacing a command with 'sudo' will allow you to do virtually everything, such as deleting all system files and rendering your operating system useless. So don't just use it for everything!
