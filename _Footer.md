@@ -1,0 +1,1 @@
+© 2018 [Ad Usum Navigantium](http://adusumnavigantium.groept.be/) 						![](images/logo.png)
