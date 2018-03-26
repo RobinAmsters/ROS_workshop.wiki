@@ -19,38 +19,51 @@ Knowledge of the command line is essential for ROS developers. A significant num
 
 ## Navigation
 `ls`: list the files in the current directory
+
 `pwd`: print name of current directory
+
 `cd`: change working directory
 
 
 ## Working with files
 `mkdir`: create a directory/make directories
+
 `touch`: change file timestamps/create empty files
+
 `cp`: copy files and directories
+
 `mv`: move (rename) files
+
 `rm`: remove files or directories
+
 `rmdir`: remove empty directories
 
 ### Text files
 
 `cat`: concatenate files and print on the standard output
+
 `nano`:  command line text editor
 
 ## Getting help
 `man`:  an interface to the on-line reference manuals
+
 adding `--h` or `--help` to a command often opens documentation in the command line. Example:
 `ls --help`
 
 ## Shortcuts
 `Ctrl+alt+T`: Open a terminal in a new window
+
 `Ctrl+Shift+T`: Open a terminal in a new tab (only after opening a terminal window)
+
 `Ctrl+C`: kill a running command
+
 `Ctrl+D`: signal bash that there is no more input
+
 `Ctrl+L`: redraw the screen
 
 ## Other
 `history`: display bash command history
+
 `sudo`: execute a command as the superuser
+
 `chmod`: change permissions of a file
-
-
